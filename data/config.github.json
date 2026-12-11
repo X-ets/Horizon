@@ -1,8 +1,8 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
+    "provider": "openai",
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://fytapi.com/v1",
     "api_key_env": "DEEPSEEK_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
@@ -28,6 +28,10 @@
       },
       "finance-news": {
         "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "security-news": {
+        "threshold": 7.5,
         "topic_dedup": true
       }
     }
@@ -120,6 +124,49 @@
         "enabled": true,
         "category": "linux-kernel",
         "profile": "tech-news"
+      },
+      {
+        "name": "SANS ISC",
+        "url": "https://isc.sans.edu/rssfeed_full.xml",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/feed/",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news"
+      },
+      {
+        "name": "Krebs on Security",
+        "url": "https://krebsonsecurity.com/feed/",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news"
+      },
+      {
+        "name": "CISA Advisories",
+        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news"
+      },
+      {
+        "name": "GitHub Security Advisories",
+        "url": "https://github.com/advisories.atom",
+        "enabled": true,
+        "category": "security",
+        "profile": "security-news",
+        "min_score": 40
       }
     ],
     "reddit": {
@@ -165,11 +212,20 @@
   "digest": {
     "max_items": null,
     "profile_order": [
+      "security-news",
       "tech-news",
       "tech-blog",
       "finance-news"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "security": {
+        "name": "安全",
+        "limit": 6,
+        "categories": [
+          "security"
+        ]
+      }
+    },
     "default_group": "other",
     "default_group_limit": null
   },
