@@ -6,7 +6,7 @@ lang: en
 ---
 
 {% raw %}
-> Analyzed 69 items, but none met the importance threshold.
+> Analyzed 68 items, but none met the importance threshold.
 
 No significant developments today. This might indicate:
 - A quiet day in your tracked sources
