@@ -44,6 +44,23 @@ jobs:
       - name: Prepare GitHub Actions config
         run: cp data/config.github.json data/config.json
 
+      - name: Probe AI gateway (diagnostic)
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          BASE=$(python -c "import json;print(json.load(open('data/config.json'))['ai']['base_url'])")
+          MODEL=$(python -c "import json;print(json.load(open('data/config.json'))['ai']['model'])")
+          echo "base_url=$BASE model=$MODEL"
+          CODE=$(curl -s -o /tmp/probe.txt -w '%{http_code}' -m 60 "$BASE/chat/completions" \
+            -H "Authorization: Bearer $DEEPSEEK_API_KEY" -H 'Content-Type: application/json' \
+            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Answer with just the number: 2+2\"}],\"max_tokens\":24}")
+          echo "http_status=$CODE"
+          echo "--- body head ---"
+          head -c 400 /tmp/probe.txt; echo
+          if grep -qi 'challenge-platform\|Enable JavaScript' /tmp/probe.txt; then
+            echo "::error::Cloudflare challenge returned for $BASE — this runner IP is blocked by the gateway"
+          fi
+
       - name: Run Horizon
         env:
           # config.github.json 里 ai.api_key_env = DEEPSEEK_API_KEY
